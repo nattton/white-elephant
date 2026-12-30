@@ -6,7 +6,7 @@ A fast, offline-first, **host-only** web application for running a **White Eleph
 
 - **Real-Time Bilingual UI (TH / EN):** Switch between Thai (`th`, default) and English (`en`) anytime from the top bar—including dynamic action logs and exported game summaries.
 - **Offline-First Persistence:** Game state and selected language are automatically saved to `localStorage`, so refreshing the page never loses progress.
-- **Quick Party Setup:** Paste player names in bulk (one per line), shuffle the turn order, and configure house rules (`Max Steals` per gift and `Player #1 Final Turn`).
+- **Quick Party Setup:** Paste player names in bulk (one per line), manually reorder the queue via drag-and-drop (or up/down buttons), shuffle the turn order with a dramatic one-by-one **Shuffle Reveal** spotlight animation & confetti, and configure house rules (`Max Steals` per gift and `Player #1 Final Turn`).
 - **Complete White Elephant Rules Engine:**
   - **Steal Lock:** Gifts lock permanently once they reach the configured steal limit (default `3`), triggering confetti.
   - **No Steal-Backs:** Prevents a player from immediately stealing back the gift that was just taken from them.
@@ -68,7 +68,7 @@ src/
 │   └── useGameStore.test.ts # Vitest unit tests for core game rules
 ├── components/
 │   ├── common/              # TopBar (language toggle, undo, reset)
-│   ├── setup/               # PlayerInput & RuleConfig
+│   ├── setup/               # PlayerInput (drag-to-reorder), ShuffleRevealModal, RuleConfig
 │   ├── game/                # TurnBanner, GiftGrid, GiftCard, ActionModal, QueueSidebar
 │   └── summary/             # GameSummary (results table, stats, copy summary)
 └── App.tsx                  # Phase router, confetti triggers, reset confirmation dialog

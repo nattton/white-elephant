@@ -1,5 +1,15 @@
 import { useState } from 'react';
-import { Check, Shuffle, Trash2, UserPlus, Users, X } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowUp,
+  Check,
+  GripVertical,
+  Shuffle,
+  Trash2,
+  UserPlus,
+  Users,
+  X,
+} from 'lucide-react';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useGameStore } from '../../store/useGameStore';
 import { ShuffleRevealModal } from './ShuffleRevealModal';
@@ -11,11 +21,15 @@ export function PlayerInput() {
   const removePlayer = useGameStore((s) => s.removePlayer);
   const clearPlayers = useGameStore((s) => s.clearPlayers);
   const shufflePlayers = useGameStore((s) => s.shufflePlayers);
+  const reorderPlayers = useGameStore((s) => s.reorderPlayers);
 
   const [rawInput, setRawInput] = useState('');
   const [shuffledNotice, setShuffledNotice] = useState(false);
   const [isShuffleModalOpen, setIsShuffleModalOpen] = useState(false);
   const [shuffleRound, setShuffleRound] = useState(0);
+
+  const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
+  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
 
   const handleAdd = () => {
     const added = addPlayersBulk(rawInput);
@@ -35,6 +49,36 @@ export function PlayerInput() {
     setIsShuffleModalOpen(false);
     setShuffledNotice(true);
     window.setTimeout(() => setShuffledNotice(false), 1800);
+  };
+
+  const handleDragStart = (index: number, e: React.DragEvent<HTMLLIElement>) => {
+    setDraggedIndex(index);
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', String(index));
+  };
+
+  const handleDragOver = (index: number, e: React.DragEvent<HTMLLIElement>) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    if (dragOverIndex !== index) {
+      setDragOverIndex(index);
+    }
+  };
+
+  const handleDrop = (targetIndex: number, e: React.DragEvent<HTMLLIElement>) => {
+    e.preventDefault();
+    const fromIndex =
+      draggedIndex !== null ? draggedIndex : Number(e.dataTransfer.getData('text/plain'));
+    if (!Number.isNaN(fromIndex) && fromIndex !== targetIndex) {
+      reorderPlayers(fromIndex, targetIndex);
+    }
+    setDraggedIndex(null);
+    setDragOverIndex(null);
+  };
+
+  const handleDragEnd = () => {
+    setDraggedIndex(null);
+    setDragOverIndex(null);
   };
 
   return (
@@ -117,38 +161,100 @@ export function PlayerInput() {
         </div>
       </div>
 
-      {/* Player List */}
+      {/* Player List (Draggable Queue) */}
       {players.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-white/15 bg-slate-950/40 px-4 py-8 text-center text-sm text-slate-400">
           {t.setup.emptyPlayersHint}
         </div>
       ) : (
-        <ul className="grid max-h-[340px] grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
-          {players.map((player) => (
-            <li
-              key={player.id}
-              className="group flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 transition hover:border-amber-400/35"
-            >
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-400/15 text-xs font-extrabold text-amber-300">
-                  #{player.turnOrder}
-                </span>
-                <span className="truncate text-base font-bold text-slate-100">
-                  {player.name}
-                </span>
-              </div>
+        <div className="space-y-2">
+          {players.length >= 2 && (
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-400">
+              <GripVertical className="h-3.5 w-3.5 text-amber-300/80" />
+              {t.setup.dragReorderHint}
+            </p>
+          )}
 
-              <button
-                type="button"
-                onClick={() => removePlayer(player.id)}
-                aria-label={t.setup.removePlayerAria(player.name)}
-                className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-500/20 hover:text-rose-300 cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </li>
-          ))}
-        </ul>
+          <ol className="grid max-h-[340px] grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
+            {players.map((player, index) => {
+              const isDragging = draggedIndex === index;
+              const isDragTarget =
+                dragOverIndex === index && draggedIndex !== null && draggedIndex !== index;
+
+              return (
+                <li
+                  key={player.id}
+                  draggable={players.length >= 2}
+                  onDragStart={(e) => handleDragStart(index, e)}
+                  onDragOver={(e) => handleDragOver(index, e)}
+                  onDragLeave={() => {
+                    if (dragOverIndex === index) setDragOverIndex(null);
+                  }}
+                  onDrop={(e) => handleDrop(index, e)}
+                  onDragEnd={handleDragEnd}
+                  className={`group flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 transition-all select-none ${
+                    players.length >= 2 ? 'cursor-grab active:cursor-grabbing' : ''
+                  } ${
+                    isDragging
+                      ? 'scale-[0.98] border-amber-400/50 bg-slate-900/50 opacity-45'
+                      : isDragTarget
+                        ? 'scale-[1.01] border-amber-400 bg-amber-400/15 ring-2 ring-amber-400/40'
+                        : 'border-white/10 bg-slate-950/70 hover:border-amber-400/35'
+                  }`}
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    {players.length >= 2 && (
+                      <GripVertical
+                        className="h-4 w-4 shrink-0 text-slate-500 transition group-hover:text-amber-300"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-400/15 text-xs font-extrabold text-amber-300">
+                      #{player.turnOrder}
+                    </span>
+                    <span className="truncate text-base font-bold text-slate-100">
+                      {player.name}
+                    </span>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-0.5">
+                    {players.length >= 2 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => reorderPlayers(index, index - 1)}
+                          disabled={index === 0}
+                          aria-label={t.setup.moveUpAria(player.name)}
+                          className="rounded-lg p-1 text-slate-500 transition hover:bg-white/10 hover:text-amber-200 disabled:opacity-25 disabled:hover:bg-transparent cursor-pointer"
+                        >
+                          <ArrowUp className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => reorderPlayers(index, index + 1)}
+                          disabled={index === players.length - 1}
+                          aria-label={t.setup.moveDownAria(player.name)}
+                          className="rounded-lg p-1 text-slate-500 transition hover:bg-white/10 hover:text-amber-200 disabled:opacity-25 disabled:hover:bg-transparent cursor-pointer"
+                        >
+                          <ArrowDown className="h-3.5 w-3.5" />
+                        </button>
+                      </>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => removePlayer(player.id)}
+                      aria-label={t.setup.removePlayerAria(player.name)}
+                      className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-500/20 hover:text-rose-300 cursor-pointer"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       )}
 
       <ShuffleRevealModal

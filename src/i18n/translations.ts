@@ -31,6 +31,9 @@ export interface TranslationDictionary {
     shuffleProgress: (revealed: number, total: number) => string;
     clearAllBtn: string;
     emptyPlayersHint: string;
+    dragReorderHint: string;
+    moveUpAria: (name: string) => string;
+    moveDownAria: (name: string) => string;
     removePlayerAria: (name: string) => string;
     rulesTitle: string;
     maxStealsLabel: string;
@@ -131,6 +134,9 @@ export const translations: Record<Locale, TranslationDictionary> = {
       shuffleProgress: (revealed, total) => `เปิดเผยแล้ว ${revealed}/${total} คน`,
       clearAllBtn: 'ล้างรายชื่อทั้งหมด',
       emptyPlayersHint: 'ยังไม่มีรายชื่อผู้เล่น กรุณาเพิ่มอย่างน้อย 2 คนเพื่อเริ่มเกม',
+      dragReorderHint: 'ลากการ์ดเพื่อจัดลำดับคิวด้วยตัวเองได้',
+      moveUpAria: (name) => `เลื่อน ${name} ขึ้น`,
+      moveDownAria: (name) => `เลื่อน ${name} ลง`,
       removePlayerAria: (name) => `ลบ ${name}`,
       rulesTitle: 'ตั้งค่ากติกา',
       maxStealsLabel: 'จำนวนครั้งที่ขโมยได้สูงสุดต่อชิ้น',
@@ -243,6 +249,9 @@ export const translations: Record<Locale, TranslationDictionary> = {
       shuffleProgress: (revealed, total) => `Revealed ${revealed}/${total}`,
       clearAllBtn: 'Clear All',
       emptyPlayersHint: 'No players yet. Add at least 2 players to start the game.',
+      dragReorderHint: 'Drag players to manually reorder the queue',
+      moveUpAria: (name) => `Move ${name} up`,
+      moveDownAria: (name) => `Move ${name} down`,
       removePlayerAria: (name) => `Remove ${name}`,
       rulesTitle: 'House Rules',
       maxStealsLabel: 'Max Steals per Gift',

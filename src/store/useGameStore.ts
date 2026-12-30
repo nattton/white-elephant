@@ -83,6 +83,7 @@ export interface GameState {
   removePlayer: (playerId: string) => void;
   clearPlayers: () => void;
   shufflePlayers: () => void;
+  reorderPlayers: (fromIndex: number, toIndex: number) => void;
   updateConfig: (partial: Partial<GameConfig>) => void;
   startGame: () => ActionResult;
 
@@ -180,6 +181,25 @@ export const useGameStore = create<GameState>()(
             const j = Math.floor(Math.random() * (i + 1));
             [copy[i], copy[j]] = [copy[j], copy[i]];
           }
+          return {
+            players: copy.map((p, idx) => ({ ...p, turnOrder: idx + 1 })),
+          };
+        }),
+
+      reorderPlayers: (fromIndex, toIndex) =>
+        set((state) => {
+          if (
+            fromIndex === toIndex ||
+            fromIndex < 0 ||
+            toIndex < 0 ||
+            fromIndex >= state.players.length ||
+            toIndex >= state.players.length
+          ) {
+            return state;
+          }
+          const copy = [...state.players];
+          const [moved] = copy.splice(fromIndex, 1);
+          copy.splice(toIndex, 0, moved);
           return {
             players: copy.map((p, idx) => ({ ...p, turnOrder: idx + 1 })),
           };

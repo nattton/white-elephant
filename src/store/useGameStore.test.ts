@@ -289,4 +289,24 @@ describe('useGameStore - White Elephant Game Rules', () => {
     expect(useGameStore.getState().gifts).toHaveLength(0);
     expect(useGameStore.getState().locale).toBe('en');
   });
+
+  it('reorders players manually and updates turnOrder 1..N', () => {
+    useGameStore.getState().addPlayersBulk('Alice\nBob\nCharlie\nDiana');
+
+    // Move Alice (index 0) to index 2 -> Bob, Charlie, Alice, Diana
+    useGameStore.getState().reorderPlayers(0, 2);
+    const reordered = useGameStore.getState().players;
+    expect(reordered.map((p) => p.name)).toEqual(['Bob', 'Charlie', 'Alice', 'Diana']);
+    expect(reordered.map((p) => p.turnOrder)).toEqual([1, 2, 3, 4]);
+
+    // Out-of-bounds indices should be safely ignored
+    useGameStore.getState().reorderPlayers(-1, 2);
+    useGameStore.getState().reorderPlayers(0, 99);
+    expect(useGameStore.getState().players.map((p) => p.name)).toEqual([
+      'Bob',
+      'Charlie',
+      'Alice',
+      'Diana',
+    ]);
+  });
 });
