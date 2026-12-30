@@ -12,6 +12,9 @@ export interface TranslationDictionary {
     resetConfirmMessage: string;
     cancel: string;
     confirmReset: string;
+    madeWithPrefix: string;
+    madeWithBy: string;
+    githubLabel: string;
   };
   setup: {
     heading: string;
@@ -162,6 +165,9 @@ export const translations: Record<Locale, TranslationDictionary> = {
       resetConfirmMessage: 'ข้อมูลผู้เล่นและของขวัญทั้งหมดในรอบนี้จะถูกล้างและกลับไปหน้าตั้งค่า',
       cancel: 'ยกเลิก',
       confirmReset: 'ล้างข้อมูลและเริ่มใหม่',
+      madeWithPrefix: 'สร้างด้วย',
+      madeWithBy: 'โดย',
+      githubLabel: 'GitHub',
     },
     setup: {
       heading: 'เตรียมพร้อมก่อนเริ่มเกม',
@@ -330,6 +336,9 @@ export const translations: Record<Locale, TranslationDictionary> = {
       resetConfirmMessage: 'All current players and opened gifts will be cleared and you will return to the setup screen.',
       cancel: 'Cancel',
       confirmReset: 'Reset Game',
+      madeWithPrefix: 'Made with',
+      madeWithBy: 'by',
+      githubLabel: 'GitHub',
     },
     setup: {
       heading: 'Party Setup',

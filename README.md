@@ -75,3 +75,8 @@ src/
 │   └── summary/             # GameSummary (results table, stats, copy summary)
 └── App.tsx                  # Phase router, confetti triggers, reset confirmation dialog
 ```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+

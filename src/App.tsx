@@ -4,6 +4,7 @@ import { AlertTriangle, Play } from 'lucide-react';
 import { useTranslation } from './i18n/useTranslation';
 import { useGameStore } from './store/useGameStore';
 import { TopBar } from './components/common/TopBar';
+import { Footer } from './components/common/Footer';
 import { PlayerInput } from './components/setup/PlayerInput';
 import { RuleConfig } from './components/setup/RuleConfig';
 import { TurnBanner } from './components/game/TurnBanner';
@@ -138,14 +139,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen text-slate-100">
+    <div className="flex min-h-screen flex-col text-slate-100">
       <TopBar
         showRules={showRules}
         onToggleRules={() => setShowRules((v) => !v)}
         onRequestReset={() => setIsResetModalOpen(true)}
       />
 
-      <main className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         {showRules ? (
           <RulesPage onBack={() => setShowRules(false)} />
         ) : (
@@ -224,6 +225,8 @@ export default function App() {
           </>
         )}
       </main>
+
+      <Footer />
 
       {/* Native Modal Reset Confirmation Dialog */}
       <dialog
