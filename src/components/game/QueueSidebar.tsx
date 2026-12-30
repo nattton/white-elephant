@@ -19,7 +19,9 @@ export function QueueSidebar() {
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-300">
             <ListOrdered className="h-5 w-5" />
           </div>
-          <h2 className="text-lg font-extrabold text-white">{t.game.queueTitle}</h2>
+          <h2 className="text-lg font-extrabold text-white">
+            {t.game.queueTitle}
+          </h2>
         </div>
         <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-bold text-slate-300">
           {players.length}
@@ -33,8 +35,11 @@ export function QueueSidebar() {
             phase === 'FINAL_TURN' ||
             phase === 'FINISHED' ||
             player.turnOrder < currentTurnOrder ||
-            (player.turnOrder === currentTurnOrder && player.currentGiftId !== null);
-          const currentGift = player.currentGiftId ? giftMap.get(player.currentGiftId) : undefined;
+            (player.turnOrder === currentTurnOrder &&
+              player.currentGiftId !== null);
+          const currentGift = player.currentGiftId
+            ? giftMap.get(player.currentGiftId)
+            : undefined;
 
           return (
             <li
@@ -60,7 +65,9 @@ export function QueueSidebar() {
                   >
                     {player.turnOrder}
                   </span>
-                  <span className="truncate text-base font-bold text-white">{player.name}</span>
+                  <span className="truncate text-base font-bold text-white">
+                    {player.name}
+                  </span>
                 </div>
 
                 {isActive ? (
@@ -83,7 +90,9 @@ export function QueueSidebar() {
 
               <div className="mt-2 flex items-center gap-1.5 pl-9 text-xs font-medium text-slate-400">
                 <Gift className="h-3.5 w-3.5 shrink-0 text-slate-500" />
-                <span className={`truncate ${currentGift ? 'text-slate-200' : 'italic text-slate-500'}`}>
+                <span
+                  className={`truncate ${currentGift ? 'text-slate-200' : 'italic text-slate-500'}`}
+                >
                   {currentGift ? currentGift.name : t.game.queueNoGift}
                 </span>
               </div>

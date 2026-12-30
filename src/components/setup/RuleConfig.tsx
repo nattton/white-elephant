@@ -15,7 +15,9 @@ export function RuleConfig() {
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/15 text-rose-300">
           <Settings2 className="h-5 w-5" />
         </div>
-        <h2 className="text-xl font-extrabold text-white">{t.setup.rulesTitle}</h2>
+        <h2 className="text-xl font-extrabold text-white">
+          {t.setup.rulesTitle}
+        </h2>
       </div>
 
       {/* Max Steals */}
@@ -23,8 +25,12 @@ export function RuleConfig() {
         <div className="flex items-start gap-3">
           <Flame className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
           <div className="flex-1">
-            <div className="text-base font-bold text-white">{t.setup.maxStealsLabel}</div>
-            <p className="mt-1 text-sm text-slate-400">{t.setup.maxStealsDesc}</p>
+            <div className="text-base font-bold text-white">
+              {t.setup.maxStealsLabel}
+            </div>
+            <p className="mt-1 text-sm text-slate-400">
+              {t.setup.maxStealsDesc}
+            </p>
 
             <div className="mt-3.5 flex flex-wrap gap-2">
               {stealOptions.map((val) => {
@@ -56,8 +62,12 @@ export function RuleConfig() {
           <div className="flex items-start gap-3">
             <Crown className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
             <div>
-              <div className="text-base font-bold text-white">{t.setup.finalTurnLabel}</div>
-              <p className="mt-1 text-sm text-slate-400">{t.setup.finalTurnDesc}</p>
+              <div className="text-base font-bold text-white">
+                {t.setup.finalTurnLabel}
+              </div>
+              <p className="mt-1 text-sm text-slate-400">
+                {t.setup.finalTurnDesc}
+              </p>
             </div>
           </div>
 
@@ -65,7 +75,9 @@ export function RuleConfig() {
             type="button"
             role="switch"
             aria-checked={config.allowFinalTurn}
-            onClick={() => updateConfig({ allowFinalTurn: !config.allowFinalTurn })}
+            onClick={() =>
+              updateConfig({ allowFinalTurn: !config.allowFinalTurn })
+            }
             className={`relative mt-1 inline-flex h-8 w-14 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
               config.allowFinalTurn ? 'bg-emerald-500' : 'bg-slate-700'
             }`}

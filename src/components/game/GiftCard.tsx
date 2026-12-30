@@ -1,4 +1,11 @@
-import { ArrowLeftRight, Ban, Flame, Lock, ShieldCheck, User } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  Ban,
+  Flame,
+  Lock,
+  ShieldCheck,
+  User,
+} from 'lucide-react';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { GamePhase, Gift, Player } from '../../types/game';
 
@@ -28,7 +35,8 @@ export function GiftCard({
   const isFinalTurn = phase === 'FINAL_TURN';
   const isLocked = gift.isLocked;
   const isOwnGift = gift.currentOwnerId === activePlayerId;
-  const isNoStealBack = !isFinalTurn && gift.lastStolenFromId === activePlayerId;
+  const isNoStealBack =
+    !isFinalTurn && gift.lastStolenFromId === activePlayerId;
 
   const isDimmed = isLocked || isNoStealBack;
   const canInteract = !isLocked && !isOwnGift && !isNoStealBack;
@@ -66,7 +74,11 @@ export function GiftCard({
                   : 'bg-white/10 text-slate-300'
             }`}
           >
-            {isLocked ? <Lock className="h-3.5 w-3.5" /> : <Flame className="h-3.5 w-3.5" />}
+            {isLocked ? (
+              <Lock className="h-3.5 w-3.5" />
+            ) : (
+              <Flame className="h-3.5 w-3.5" />
+            )}
             {t.game.stealCountLabel(gift.stealCount, maxSteals)}
           </span>
 

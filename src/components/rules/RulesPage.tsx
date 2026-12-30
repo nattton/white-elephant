@@ -53,25 +53,29 @@ export function RulesPage({ onBack }: RulesPageProps) {
   const ruleCards = [
     {
       icon: Gift,
-      accent: 'from-amber-400/20 to-orange-500/15 border-amber-400/35 text-amber-300',
+      accent:
+        'from-amber-400/20 to-orange-500/15 border-amber-400/35 text-amber-300',
       title: t.rules.steps.openOrStealTitle,
       desc: t.rules.steps.openOrStealDesc,
     },
     {
       icon: Flame,
-      accent: 'from-rose-500/20 to-pink-500/15 border-rose-400/35 text-rose-300',
+      accent:
+        'from-rose-500/20 to-pink-500/15 border-rose-400/35 text-rose-300',
       title: t.rules.steps.stealChainTitle,
       desc: t.rules.steps.stealChainDesc,
     },
     {
       icon: Ban,
-      accent: 'from-indigo-500/20 to-violet-500/15 border-indigo-400/35 text-indigo-300',
+      accent:
+        'from-indigo-500/20 to-violet-500/15 border-indigo-400/35 text-indigo-300',
       title: t.rules.steps.noStealBackTitle,
       desc: t.rules.steps.noStealBackDesc,
     },
     {
       icon: Lock,
-      accent: 'from-emerald-500/20 to-teal-500/15 border-emerald-400/35 text-emerald-300',
+      accent:
+        'from-emerald-500/20 to-teal-500/15 border-emerald-400/35 text-emerald-300',
       title: t.rules.steps.lockRuleTitle(config.maxSteals),
       desc: t.rules.steps.lockRuleDesc(config.maxSteals),
     },
@@ -106,7 +110,9 @@ export function RulesPage({ onBack }: RulesPageProps) {
                     : 'border-white/15 bg-slate-800/80 text-slate-300'
                 }`}
               >
-                {config.allowFinalTurn ? t.rules.finalTurnOnPill : t.rules.finalTurnOffPill}
+                {config.allowFinalTurn
+                  ? t.rules.finalTurnOnPill
+                  : t.rules.finalTurnOffPill}
               </span>
             </div>
           </div>
@@ -155,7 +161,9 @@ export function RulesPage({ onBack }: RulesPageProps) {
               <h3 className="text-base font-extrabold leading-snug text-white">
                 {step.title}
               </h3>
-              <p className="text-sm leading-relaxed text-slate-300">{step.desc}</p>
+              <p className="text-sm leading-relaxed text-slate-300">
+                {step.desc}
+              </p>
             </li>
           ))}
         </ol>
@@ -180,9 +188,13 @@ export function RulesPage({ onBack }: RulesPageProps) {
                   >
                     <Icon className="h-6 w-6" />
                   </div>
-                  <h3 className="text-xl font-extrabold text-white">{card.title}</h3>
+                  <h3 className="text-xl font-extrabold text-white">
+                    {card.title}
+                  </h3>
                 </div>
-                <p className="text-base leading-relaxed text-slate-300">{card.desc}</p>
+                <p className="text-base leading-relaxed text-slate-300">
+                  {card.desc}
+                </p>
               </article>
             );
           })}
@@ -214,12 +226,16 @@ export function RulesPage({ onBack }: RulesPageProps) {
                 : 'bg-slate-800 text-slate-400'
             }`}
           >
-            {config.allowFinalTurn ? t.rules.statusEnabled : t.rules.statusDisabled}
+            {config.allowFinalTurn
+              ? t.rules.statusEnabled
+              : t.rules.statusDisabled}
           </span>
         </div>
 
         <p className="mt-3 text-base leading-relaxed text-slate-200 sm:text-lg">
-          {config.allowFinalTurn ? t.rules.finalTurnEnabledDesc : t.rules.finalTurnDisabledDesc}
+          {config.allowFinalTurn
+            ? t.rules.finalTurnEnabledDesc
+            : t.rules.finalTurnDisabledDesc}
         </p>
       </section>
 

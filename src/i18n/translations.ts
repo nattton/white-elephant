@@ -102,7 +102,11 @@ export interface TranslationDictionary {
     clipboardHeader: string;
     clipboardStatsLine: (players: number, steals: number) => string;
     clipboardMostStolenLine: (giftName: string, count: number) => string;
-    clipboardRow: (order: number, playerName: string, giftName: string) => string;
+    clipboardRow: (
+      order: number,
+      playerName: string,
+      giftName: string,
+    ) => string;
   };
   rules: {
     heading: string;
@@ -197,7 +201,8 @@ export const translations: Record<Locale, TranslationDictionary> = {
       maxStealsLabel: 'จำนวนครั้งที่ขโมยได้สูงสุดต่อชิ้น',
       maxStealsDesc: 'เมื่อของขวัญถูกขโมยครบตามจำนวนนี้ จะถูกล็อกถาวรและห้ามขโมยอีก',
       finalTurnLabel: 'ให้สิทธิ์ผู้เล่นคิวที่ 1 สลับของรอบสุดท้าย',
-      finalTurnDesc: 'หลังเปิดกล่องครบทุกคน ผู้เล่นคิวที่ 1 เลือกเก็บของเดิมหรือสลับกับชิ้นที่ยังไม่ล็อกได้ 1 ครั้ง',
+      finalTurnDesc:
+        'หลังเปิดกล่องครบทุกคน ผู้เล่นคิวที่ 1 เลือกเก็บของเดิมหรือสลับกับชิ้นที่ยังไม่ล็อกได้ 1 ครั้ง',
       startGameBtn: 'เริ่มเกมจับฉลาก!',
       minPlayersError: 'กรุณาเพิ่มผู้เล่นอย่างน้อย 2 คนก่อนเริ่มเกม',
     },
@@ -206,8 +211,10 @@ export const translations: Record<Locale, TranslationDictionary> = {
       turnBadge: (current, total) => `คิวที่ ${current}/${total}`,
       justStolenBadge: '🔥 เพิ่งโดนขโมย! เลือกใหม่ทันที',
       finalTurnBadge: '👑 รอบสุดท้ายของคิวที่ 1',
-      finalTurnBannerTitle: (playerName) => `รอบสุดท้าย! ${playerName} เลือกได้ 1 อย่าง`,
-      finalTurnBannerDesc: 'จะเก็บของขวัญชิ้นปัจจุบันเพื่อจบเกม หรือกดสลับกับของขวัญชิ้นที่ยังไม่ถูกล็อกก็ได้',
+      finalTurnBannerTitle: (playerName) =>
+        `รอบสุดท้าย! ${playerName} เลือกได้ 1 อย่าง`,
+      finalTurnBannerDesc:
+        'จะเก็บของขวัญชิ้นปัจจุบันเพื่อจบเกม หรือกดสลับกับของขวัญชิ้นที่ยังไม่ถูกล็อกก็ได้',
       keepGiftBtn: 'เก็บของเดิม (จบเกม)',
       openNewGiftBtn: 'เปิดกล่องใหม่',
       giftsOpenedCounter: (opened, total) => `เปิดแล้ว ${opened}/${total} กล่อง`,
@@ -253,9 +260,12 @@ export const translations: Record<Locale, TranslationDictionary> = {
       statusLocked: '🔒 ล็อกแล้ว',
       statusUnlocked: 'ปกติ',
       clipboardHeader: '🎁 สรุปผลเกมจับฉลาก White Elephant 🎁',
-      clipboardStatsLine: (players, steals) => `👥 ผู้เล่น: ${players} คน | 🔥 ขโมยรวม: ${steals} ครั้ง`,
-      clipboardMostStolenLine: (giftName, count) => `🏆 ของขวัญสุดฮอต: ${giftName} (ถูกขโมย ${count} ครั้ง)`,
-      clipboardRow: (order, playerName, giftName) => `${order}. ${playerName} ➔ ${giftName}`,
+      clipboardStatsLine: (players, steals) =>
+        `👥 ผู้เล่น: ${players} คน | 🔥 ขโมยรวม: ${steals} ครั้ง`,
+      clipboardMostStolenLine: (giftName, count) =>
+        `🏆 ของขวัญสุดฮอต: ${giftName} (ถูกขโมย ${count} ครั้ง)`,
+      clipboardRow: (order, playerName, giftName) =>
+        `${order}. ${playerName} ➔ ${giftName}`,
     },
     rules: {
       heading: 'กติกาการเล่น White Elephant',
@@ -275,12 +285,16 @@ export const translations: Record<Locale, TranslationDictionary> = {
         s2Title: 'ผู้เล่นคิวที่ 1 เปิดของขวัญชิ้นแรก',
         s2Desc: 'คิวที่ 1 เลือกหยิบของขวัญ 1 กล่อง แกะให้ทุกคนเห็นชัดๆ แล้วถือไว้ก่อน',
         s3Title: 'คิวถัดไปเลือก: เปิดกล่องใหม่ หรือ ขโมย!',
-        s3Desc: 'ตั้งแต่คิวที่ 2 เป็นต้นไป เลือกได้ว่าจะหยิบกล่องใหม่มาแกะ หรือจะ "ขโมย" ของที่แกะแล้วจากคนก่อนหน้า',
+        s3Desc:
+          'ตั้งแต่คิวที่ 2 เป็นต้นไป เลือกได้ว่าจะหยิบกล่องใหม่มาแกะ หรือจะ "ขโมย" ของที่แกะแล้วจากคนก่อนหน้า',
         s4Title: 'ถ้าโดนขโมย ให้เลือกใหม่ทันที',
-        s4Desc: 'คนที่โดนขโมยจะเลือกเปิดกล่องใหม่หรือไปขโมยของคนอื่นต่อทันที (ห้ามขโมยชิ้นเดิมคืน) เมื่อมีคนเปิดกล่องใหม่ คิวจึงจะเลื่อนไปหมายเลขถัดไป',
+        s4Desc:
+          'คนที่โดนขโมยจะเลือกเปิดกล่องใหม่หรือไปขโมยของคนอื่นต่อทันที (ห้ามขโมยชิ้นเดิมคืน) เมื่อมีคนเปิดกล่องใหม่ คิวจึงจะเลื่อนไปหมายเลขถัดไป',
         s5Title: 'เปิดครบทุกกล่อง & จบเกม!',
-        s5DescFinalOn: 'เมื่อแกะกล่องสุดท้ายแล้ว คิวที่ 1 จะได้สิทธิ์รอบสุดท้าย เลือกเก็บของเดิมหรือสลับกับของที่ยังไม่ล็อก 1 ครั้ง แล้วจบเกมทันที!',
-        s5DescFinalOff: 'เมื่อแกะของขวัญกล่องสุดท้ายครบทุกคน เกมจะจบลงทันที ทุกคนรับของขวัญที่ถืออยู่กลับบ้านได้เลย!',
+        s5DescFinalOn:
+          'เมื่อแกะกล่องสุดท้ายแล้ว คิวที่ 1 จะได้สิทธิ์รอบสุดท้าย เลือกเก็บของเดิมหรือสลับกับของที่ยังไม่ล็อก 1 ครั้ง แล้วจบเกมทันที!',
+        s5DescFinalOff:
+          'เมื่อแกะของขวัญกล่องสุดท้ายครบทุกคน เกมจะจบลงทันที ทุกคนรับของขวัญที่ถืออยู่กลับบ้านได้เลย!',
       },
       steps: {
         openOrStealTitle: '1. เปิดกล่องใหม่ หรือ ขโมยของคนอื่น',
@@ -333,7 +347,8 @@ export const translations: Record<Locale, TranslationDictionary> = {
       undo: 'Undo',
       reset: 'Reset',
       resetConfirmTitle: 'Reset the game?',
-      resetConfirmMessage: 'All current players and opened gifts will be cleared and you will return to the setup screen.',
+      resetConfirmMessage:
+        'All current players and opened gifts will be cleared and you will return to the setup screen.',
       cancel: 'Cancel',
       confirmReset: 'Reset Game',
       madeWithPrefix: 'Made with',
@@ -342,7 +357,8 @@ export const translations: Record<Locale, TranslationDictionary> = {
     },
     setup: {
       heading: 'Party Setup',
-      subheading: 'Add your players, shuffle the turn order, and configure the house rules for the big screen.',
+      subheading:
+        'Add your players, shuffle the turn order, and configure the house rules for the big screen.',
       playersTitle: 'Players',
       playersCount: (count) => `${count} ${count === 1 ? 'player' : 'players'}`,
       pasteLabel: 'Type or paste player names (one per line)',
@@ -359,16 +375,19 @@ export const translations: Record<Locale, TranslationDictionary> = {
       shuffleDoneBtn: 'Use This Order',
       shuffleProgress: (revealed, total) => `Revealed ${revealed}/${total}`,
       clearAllBtn: 'Clear All',
-      emptyPlayersHint: 'No players yet. Add at least 2 players to start the game.',
+      emptyPlayersHint:
+        'No players yet. Add at least 2 players to start the game.',
       dragReorderHint: 'Drag players to manually reorder the queue',
       moveUpAria: (name) => `Move ${name} up`,
       moveDownAria: (name) => `Move ${name} down`,
       removePlayerAria: (name) => `Remove ${name}`,
       rulesTitle: 'House Rules',
       maxStealsLabel: 'Max Steals per Gift',
-      maxStealsDesc: 'Once a gift reaches this steal limit, it is permanently locked and cannot be stolen again.',
+      maxStealsDesc:
+        'Once a gift reaches this steal limit, it is permanently locked and cannot be stolen again.',
       finalTurnLabel: 'Player #1 Final Turn',
-      finalTurnDesc: 'After all gifts are opened, Player #1 may keep their gift or swap with any unlocked gift once.',
+      finalTurnDesc:
+        'After all gifts are opened, Player #1 may keep their gift or swap with any unlocked gift once.',
       startGameBtn: 'Start Gift Exchange!',
       minPlayersError: 'Please add at least 2 players before starting.',
     },
@@ -377,13 +396,16 @@ export const translations: Record<Locale, TranslationDictionary> = {
       turnBadge: (current, total) => `Turn ${current}/${total}`,
       justStolenBadge: '🔥 Just Stolen! Pick Now',
       finalTurnBadge: '👑 Player #1 Final Turn',
-      finalTurnBannerTitle: (playerName) => `Final Turn! ${playerName}, make your choice`,
-      finalTurnBannerDesc: 'Keep your current gift to finish the game, or swap with any unlocked gift below.',
+      finalTurnBannerTitle: (playerName) =>
+        `Final Turn! ${playerName}, make your choice`,
+      finalTurnBannerDesc:
+        'Keep your current gift to finish the game, or swap with any unlocked gift below.',
       keepGiftBtn: 'Keep Gift (End Game)',
       openNewGiftBtn: 'Open New Gift',
       giftsOpenedCounter: (opened, total) => `${opened}/${total} Gifts Opened`,
       emptyGiftsTitle: 'No gifts opened yet',
-      emptyGiftsDesc: 'Click "+ Open New Gift" above to unwrap the very first present!',
+      emptyGiftsDesc:
+        'Click "+ Open New Gift" above to unwrap the very first present!',
       ownerLabel: 'Current Owner',
       stealCountLabel: (count, max) => `Stolen ${count}/${max}`,
       stealBtn: 'Steal Gift',
@@ -399,14 +421,16 @@ export const translations: Record<Locale, TranslationDictionary> = {
       queueNoGift: 'No gift yet',
       modalOpenTitle: 'Open a New Gift',
       modalOpenSubtitle: (playerName) => `Unwrapping: ${playerName}`,
-      modalGiftPlaceholder: 'Enter gift name (e.g. Bluetooth Speaker, Yeti Mug...)',
+      modalGiftPlaceholder:
+        'Enter gift name (e.g. Bluetooth Speaker, Yeti Mug...)',
       modalSubmitBtn: 'Confirm Gift',
       modalGiftRequiredError: 'Please enter a gift name before submitting.',
       latestActionLabel: 'Latest Action',
     },
     summary: {
       heading: 'Game Over! Final Gift Results',
-      subheading: 'Thanks for playing! Here is what everyone is taking home tonight.',
+      subheading:
+        'Thanks for playing! Here is what everyone is taking home tonight.',
       copyBtn: 'Copy Summary',
       copiedFeedback: 'Copied to clipboard!',
       playAgainBtn: 'New Game',
@@ -424,34 +448,46 @@ export const translations: Record<Locale, TranslationDictionary> = {
       statusLocked: '🔒 Locked',
       statusUnlocked: 'Open',
       clipboardHeader: '🎁 White Elephant Gift Exchange Results 🎁',
-      clipboardStatsLine: (players, steals) => `👥 Players: ${players} | 🔥 Total Steals: ${steals}`,
-      clipboardMostStolenLine: (giftName, count) => `🏆 Most Stolen: ${giftName} (${count} ${count === 1 ? 'steal' : 'steals'})`,
-      clipboardRow: (order, playerName, giftName) => `${order}. ${playerName} ➔ ${giftName}`,
+      clipboardStatsLine: (players, steals) =>
+        `👥 Players: ${players} | 🔥 Total Steals: ${steals}`,
+      clipboardMostStolenLine: (giftName, count) =>
+        `🏆 Most Stolen: ${giftName} (${count} ${count === 1 ? 'steal' : 'steals'})`,
+      clipboardRow: (order, playerName, giftName) =>
+        `${order}. ${playerName} ➔ ${giftName}`,
     },
     rules: {
       heading: 'How to Play White Elephant',
-      subheading: 'Quick, projector-friendly rules so everyone knows how the gift exchange works!',
+      subheading:
+        'Quick, projector-friendly rules so everyone knows how the gift exchange works!',
       backBtn: 'Back to Game',
       houseRulesBadge: 'Active House Rules',
-      maxStealsPill: (max) => `🔒 Locks after ${max} ${max === 1 ? 'steal' : 'steals'}`,
+      maxStealsPill: (max) =>
+        `🔒 Locks after ${max} ${max === 1 ? 'steal' : 'steals'}`,
       finalTurnOnPill: '👑 Player #1 Final Turn: ON',
       finalTurnOffPill: '👑 Player #1 Final Turn: OFF',
       stepsTitle: '4 Core Rules',
       walkthroughTitle: 'How to Play: Step by Step',
-      walkthroughSubtitle: 'Follow the turn-by-turn flow from the first unwrap to the final swap.',
+      walkthroughSubtitle:
+        'Follow the turn-by-turn flow from the first unwrap to the final swap.',
       walkthrough: {
         stepLabel: (num) => `Step ${num}`,
         s1Title: 'Draw Turn Order (#1 to #N)',
-        s1Desc: 'Every player receives a turn number, and all wrapped gifts are placed together in the center.',
+        s1Desc:
+          'Every player receives a turn number, and all wrapped gifts are placed together in the center.',
         s2Title: 'Player #1 Opens the First Gift',
-        s2Desc: 'Player #1 picks any wrapped gift, unwraps it for everyone to see, and holds onto it.',
+        s2Desc:
+          'Player #1 picks any wrapped gift, unwraps it for everyone to see, and holds onto it.',
         s3Title: 'Next Players: Open New or Steal!',
-        s3Desc: 'Starting with Player #2, each player either unwraps a new gift from the pile or steals an opened gift from another player.',
+        s3Desc:
+          'Starting with Player #2, each player either unwraps a new gift from the pile or steals an opened gift from another player.',
         s4Title: 'Stolen From? Go Right Away',
-        s4Desc: 'Whoever loses their gift immediately opens a new one or steals a different unlocked gift (no immediate steal-backs). Once a new gift is opened, play moves to the next turn number.',
+        s4Desc:
+          'Whoever loses their gift immediately opens a new one or steals a different unlocked gift (no immediate steal-backs). Once a new gift is opened, play moves to the next turn number.',
         s5Title: 'All Gifts Opened & Finale!',
-        s5DescFinalOn: 'After the last gift is unwrapped, Player #1 gets the Final Turn to keep their gift or swap with any unlocked gift once—then the game ends!',
-        s5DescFinalOff: 'Once the final gift is unwrapped, the game ends immediately and everyone keeps the gift they are holding!',
+        s5DescFinalOn:
+          'After the last gift is unwrapped, Player #1 gets the Final Turn to keep their gift or swap with any unlocked gift once—then the game ends!',
+        s5DescFinalOff:
+          'Once the final gift is unwrapped, the game ends immediately and everyone keeps the gift they are holding!',
       },
       steps: {
         openOrStealTitle: '1. Open a New Gift or Steal',
@@ -463,7 +499,8 @@ export const translations: Record<Locale, TranslationDictionary> = {
         noStealBackTitle: '3. No Immediate Steal-Backs',
         noStealBackDesc:
           'You cannot immediately steal back the exact gift that was just taken from you. Pick another gift or unwrap a new one.',
-        lockRuleTitle: (max) => `4. Locked After ${max} ${max === 1 ? 'Steal' : 'Steals'}`,
+        lockRuleTitle: (max) =>
+          `4. Locked After ${max} ${max === 1 ? 'Steal' : 'Steals'}`,
         lockRuleDesc: (max) =>
           `Each gift can be stolen up to ${max} ${max === 1 ? 'time' : 'times'}. Once it hits the limit, it is permanently locked and safe with its current owner!`,
       },

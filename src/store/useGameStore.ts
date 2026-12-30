@@ -15,7 +15,9 @@ const MAX_HISTORY_SNAPSHOTS = 50;
 
 const playerNameSchema = z.string().trim().min(1);
 const startGameSchema = z.object({
-  players: z.array(z.object({ id: z.string().min(1), name: playerNameSchema })).min(2),
+  players: z
+    .array(z.object({ id: z.string().min(1), name: playerNameSchema }))
+    .min(2),
   config: z.object({
     maxSteals: z.number().int().min(1).max(10),
     allowFinalTurn: z.boolean(),
@@ -24,7 +26,10 @@ const startGameSchema = z.object({
 const giftNameSchema = z.string().trim().min(1);
 
 function generateId(): string {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+  if (
+    typeof crypto !== 'undefined' &&
+    typeof crypto.randomUUID === 'function'
+  ) {
     return crypto.randomUUID();
   }
   return `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
@@ -48,7 +53,10 @@ function createSnapshot(state: {
   };
 }
 
-function pushSnapshot(stack: GameSnapshot[], snapshot: GameSnapshot): GameSnapshot[] {
+function pushSnapshot(
+  stack: GameSnapshot[],
+  snapshot: GameSnapshot,
+): GameSnapshot[] {
   const next = [...stack, snapshot];
   if (next.length > MAX_HISTORY_SNAPSHOTS) {
     return next.slice(next.length - MAX_HISTORY_SNAPSHOTS);
@@ -263,7 +271,9 @@ export const useGameStore = create<GameState>()(
           return { ok: false, reason: 'EMPTY_GIFT_NAME' };
         }
 
-        const activePlayer = state.players.find((p) => p.id === state.activePlayerId);
+        const activePlayer = state.players.find(
+          (p) => p.id === state.activePlayerId,
+        );
         if (!activePlayer) {
           return { ok: false, reason: 'NO_ACTIVE_PLAYER' };
         }
@@ -306,7 +316,9 @@ export const useGameStore = create<GameState>()(
           }
         } else {
           nextTurnOrder = state.currentTurnOrder + 1;
-          const nextPlayer = updatedPlayers.find((p) => p.turnOrder === nextTurnOrder);
+          const nextPlayer = updatedPlayers.find(
+            (p) => p.turnOrder === nextTurnOrder,
+          );
           nextActivePlayerId = nextPlayer?.id ?? null;
         }
 
@@ -333,7 +345,9 @@ export const useGameStore = create<GameState>()(
           return { ok: false, reason: 'INVALID_PHASE' };
         }
 
-        const activePlayer = state.players.find((p) => p.id === state.activePlayerId);
+        const activePlayer = state.players.find(
+          (p) => p.id === state.activePlayerId,
+        );
         const targetGift = state.gifts.find((g) => g.id === giftId);
 
         if (!activePlayer || !targetGift) {
@@ -406,7 +420,9 @@ export const useGameStore = create<GameState>()(
           return { ok: false, reason: 'INVALID_PHASE' };
         }
 
-        const playerOne = state.players.find((p) => p.id === state.activePlayerId);
+        const playerOne = state.players.find(
+          (p) => p.id === state.activePlayerId,
+        );
         if (!playerOne) {
           return { ok: false, reason: 'NO_ACTIVE_PLAYER' };
         }
@@ -432,7 +448,9 @@ export const useGameStore = create<GameState>()(
           return { ok: false, reason: 'INVALID_PHASE' };
         }
 
-        const playerOne = state.players.find((p) => p.id === state.activePlayerId);
+        const playerOne = state.players.find(
+          (p) => p.id === state.activePlayerId,
+        );
         const targetGift = state.gifts.find((g) => g.id === targetGiftId);
         if (!playerOne || !targetGift) {
           return { ok: false, reason: 'NOT_FOUND' };

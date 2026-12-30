@@ -34,7 +34,10 @@ const storageMap = vi.hoisted(() => {
 
 import { useGameStore } from './useGameStore';
 
-function setupFourPlayerGame(config?: { maxSteals?: number; allowFinalTurn?: boolean }) {
+function setupFourPlayerGame(config?: {
+  maxSteals?: number;
+  allowFinalTurn?: boolean;
+}) {
   const store = useGameStore.getState();
   store.resetGame();
   store.setLocale('th');
@@ -53,7 +56,9 @@ describe('useGameStore - White Elephant Game Rules', () => {
     storageMap.clear();
     useGameStore.getState().resetGame();
     useGameStore.getState().setLocale('th');
-    useGameStore.getState().updateConfig({ maxSteals: 3, allowFinalTurn: true });
+    useGameStore
+      .getState()
+      .updateConfig({ maxSteals: 3, allowFinalTurn: true });
   });
 
   it('defaults locale to "th" and persists locale changes to localStorage', async () => {
@@ -126,7 +131,9 @@ describe('useGameStore - White Elephant Game Rules', () => {
     expect(steal3.ok).toBe(true);
     expect(steal3.becameLocked).toBe(true);
 
-    const lockedGift = useGameStore.getState().gifts.find((g) => g.id === giftId)!;
+    const lockedGift = useGameStore
+      .getState()
+      .gifts.find((g) => g.id === giftId)!;
     expect(lockedGift.stealCount).toBe(3);
     expect(lockedGift.isLocked).toBe(true);
     expect(lockedGift.currentOwnerId).toBe(p4.id);
@@ -136,7 +143,9 @@ describe('useGameStore - White Elephant Game Rules', () => {
     const blockedSteal = useGameStore.getState().stealGift(giftId);
     expect(blockedSteal.ok).toBe(false);
     expect(blockedSteal.reason).toBe('LOCKED');
-    expect(useGameStore.getState().gifts.find((g) => g.id === giftId)!.stealCount).toBe(3);
+    expect(
+      useGameStore.getState().gifts.find((g) => g.id === giftId)!.stealCount,
+    ).toBe(3);
     expect(p1.id).toBeDefined();
   });
 
@@ -162,7 +171,9 @@ describe('useGameStore - White Elephant Game Rules', () => {
 
     // Alice opens a new gift instead -> clears lastStolenFromId on ALL gifts
     useGameStore.getState().openNewGift('Candle');
-    expect(useGameStore.getState().gifts.every((g) => g.lastStolenFromId === null)).toBe(true);
+    expect(
+      useGameStore.getState().gifts.every((g) => g.lastStolenFromId === null),
+    ).toBe(true);
   });
 
   it('handles a 3-step steal chain without incrementing currentTurnOrder until a new gift is opened', () => {
@@ -215,8 +226,12 @@ describe('useGameStore - White Elephant Game Rules', () => {
     expect(useGameStore.getState().phase).toBe('FINAL_TURN');
     expect(useGameStore.getState().activePlayerId).toBe(p1.id);
 
-    const p1Gift = useGameStore.getState().gifts.find((g) => g.currentOwnerId === p1.id)!;
-    const p2Gift = useGameStore.getState().gifts.find((g) => g.currentOwnerId === p2.id)!;
+    const p1Gift = useGameStore
+      .getState()
+      .gifts.find((g) => g.currentOwnerId === p1.id)!;
+    const p2Gift = useGameStore
+      .getState()
+      .gifts.find((g) => g.currentOwnerId === p2.id)!;
 
     // Cannot swap with own gift
     expect(useGameStore.getState().finalSwapGift(p1Gift.id).ok).toBe(false);
@@ -229,8 +244,12 @@ describe('useGameStore - White Elephant Game Rules', () => {
     expect(afterSwap.phase).toBe('FINISHED');
     expect(afterSwap.activePlayerId).toBeNull();
     expect(afterSwap.lastAction?.type).toBe('FINAL_SWAP');
-    expect(afterSwap.players.find((p) => p.id === p1.id)?.currentGiftId).toBe(p2Gift.id);
-    expect(afterSwap.players.find((p) => p.id === p2.id)?.currentGiftId).toBe(p1Gift.id);
+    expect(afterSwap.players.find((p) => p.id === p1.id)?.currentGiftId).toBe(
+      p2Gift.id,
+    );
+    expect(afterSwap.players.find((p) => p.id === p2.id)?.currentGiftId).toBe(
+      p1Gift.id,
+    );
     expect(afterSwap.gifts.find((g) => g.id === p2Gift.id)?.stealCount).toBe(1);
 
     // 2) Undo back to FINAL_TURN and test keepCurrentGift
@@ -296,7 +315,12 @@ describe('useGameStore - White Elephant Game Rules', () => {
     // Move Alice (index 0) to index 2 -> Bob, Charlie, Alice, Diana
     useGameStore.getState().reorderPlayers(0, 2);
     const reordered = useGameStore.getState().players;
-    expect(reordered.map((p) => p.name)).toEqual(['Bob', 'Charlie', 'Alice', 'Diana']);
+    expect(reordered.map((p) => p.name)).toEqual([
+      'Bob',
+      'Charlie',
+      'Alice',
+      'Diana',
+    ]);
     expect(reordered.map((p) => p.turnOrder)).toEqual([1, 2, 3, 4]);
 
     // Out-of-bounds indices should be safely ignored

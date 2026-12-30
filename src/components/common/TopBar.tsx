@@ -8,7 +8,11 @@ interface TopBarProps {
   onRequestReset: () => void;
 }
 
-export function TopBar({ showRules, onToggleRules, onRequestReset }: TopBarProps) {
+export function TopBar({
+  showRules,
+  onToggleRules,
+  onRequestReset,
+}: TopBarProps) {
   const { t, locale, setLocale } = useTranslation();
   const phase = useGameStore((s) => s.phase);
   const playersCount = useGameStore((s) => s.players.length);

@@ -51,7 +51,10 @@ export function PlayerInput() {
     window.setTimeout(() => setShuffledNotice(false), 1800);
   };
 
-  const handleDragStart = (index: number, e: React.DragEvent<HTMLLIElement>) => {
+  const handleDragStart = (
+    index: number,
+    e: React.DragEvent<HTMLLIElement>,
+  ) => {
     setDraggedIndex(index);
     e.dataTransfer.effectAllowed = 'move';
     e.dataTransfer.setData('text/plain', String(index));
@@ -65,10 +68,15 @@ export function PlayerInput() {
     }
   };
 
-  const handleDrop = (targetIndex: number, e: React.DragEvent<HTMLLIElement>) => {
+  const handleDrop = (
+    targetIndex: number,
+    e: React.DragEvent<HTMLLIElement>,
+  ) => {
     e.preventDefault();
     const fromIndex =
-      draggedIndex !== null ? draggedIndex : Number(e.dataTransfer.getData('text/plain'));
+      draggedIndex !== null
+        ? draggedIndex
+        : Number(e.dataTransfer.getData('text/plain'));
     if (!Number.isNaN(fromIndex) && fromIndex !== targetIndex) {
       reorderPlayers(fromIndex, targetIndex);
     }
@@ -89,7 +97,9 @@ export function PlayerInput() {
             <Users className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-xl font-extrabold text-white">{t.setup.playersTitle}</h2>
+            <h2 className="text-xl font-extrabold text-white">
+              {t.setup.playersTitle}
+            </h2>
           </div>
         </div>
 
@@ -100,7 +110,10 @@ export function PlayerInput() {
 
       {/* Multi-line input */}
       <div className="flex flex-col gap-2.5">
-        <label htmlFor="player-bulk-input" className="text-sm font-semibold text-slate-300">
+        <label
+          htmlFor="player-bulk-input"
+          className="text-sm font-semibold text-slate-300"
+        >
           {t.setup.pasteLabel}
         </label>
         <textarea
@@ -138,7 +151,9 @@ export function PlayerInput() {
             {shuffledNotice ? (
               <>
                 <Check className="h-4 w-4 text-emerald-300" />
-                <span className="text-emerald-200">{t.setup.shuffledFeedback}</span>
+                <span className="text-emerald-200">
+                  {t.setup.shuffledFeedback}
+                </span>
               </>
             ) : (
               <>
@@ -179,7 +194,9 @@ export function PlayerInput() {
             {players.map((player, index) => {
               const isDragging = draggedIndex === index;
               const isDragTarget =
-                dragOverIndex === index && draggedIndex !== null && draggedIndex !== index;
+                dragOverIndex === index &&
+                draggedIndex !== null &&
+                draggedIndex !== index;
 
               return (
                 <li
@@ -193,7 +210,9 @@ export function PlayerInput() {
                   onDrop={(e) => handleDrop(index, e)}
                   onDragEnd={handleDragEnd}
                   className={`group flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 transition-all select-none ${
-                    players.length >= 2 ? 'cursor-grab active:cursor-grabbing' : ''
+                    players.length >= 2
+                      ? 'cursor-grab active:cursor-grabbing'
+                      : ''
                   } ${
                     isDragging
                       ? 'scale-[0.98] border-amber-400/50 bg-slate-900/50 opacity-45'

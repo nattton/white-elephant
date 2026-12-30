@@ -96,7 +96,10 @@ export function ShuffleRevealModal({
       }
 
       // Scale reveal speed so small groups feel dramatic and large groups stay snappy
-      const stepMs = Math.max(240, Math.min(780, Math.floor(6200 / players.length)));
+      const stepMs = Math.max(
+        240,
+        Math.min(780, Math.floor(6200 / players.length)),
+      );
       let current = 1;
 
       revealInterval = window.setInterval(() => {
@@ -142,11 +145,18 @@ export function ShuffleRevealModal({
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 text-slate-950 shadow-lg shadow-amber-500/25">
-              <Dices className={`h-6 w-6 stroke-[2.4] ${isRolling ? 'animate-spin' : ''}`} />
+              <Dices
+                className={`h-6 w-6 stroke-[2.4] ${isRolling ? 'animate-spin' : ''}`}
+              />
             </div>
             <div>
-              <h1 id={titleId} className="text-2xl font-extrabold text-white sm:text-3xl">
-                {isComplete ? t.setup.shuffleCompleteTitle : t.setup.shuffleModalTitle}
+              <h1
+                id={titleId}
+                className="text-2xl font-extrabold text-white sm:text-3xl"
+              >
+                {isComplete
+                  ? t.setup.shuffleCompleteTitle
+                  : t.setup.shuffleModalTitle}
               </h1>
               <p className="text-sm font-semibold text-amber-300">
                 {isRolling
@@ -179,7 +189,10 @@ export function ShuffleRevealModal({
               </div>
             </div>
           ) : latestRevealed ? (
-            <div key={`${shuffleRound}-${latestRevealed.id}`} className="animate-pop-reveal flex flex-col items-center gap-3">
+            <div
+              key={`${shuffleRound}-${latestRevealed.id}`}
+              className="animate-pop-reveal flex flex-col items-center gap-3"
+            >
               <span className="inline-flex items-center gap-2 rounded-full border border-amber-300/50 bg-amber-400/20 px-4 py-1.5 text-sm font-extrabold text-amber-200">
                 <Sparkles className="h-4 w-4" />
                 {t.setup.shuffleNextSpotlight(latestRevealed.turnOrder)}
@@ -211,7 +224,9 @@ export function ShuffleRevealModal({
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-800/80 text-xs font-extrabold text-slate-400">
                     #{player.turnOrder}
                   </span>
-                  <span className="text-base font-bold tracking-widest">???</span>
+                  <span className="text-base font-bold tracking-widest">
+                    ???
+                  </span>
                 </li>
               );
             }

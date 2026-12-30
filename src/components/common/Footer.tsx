@@ -10,7 +10,10 @@ export function Footer() {
         <p className="inline-flex items-center gap-1.5">
           <span aria-hidden="true">🎁</span>
           <span>{t.app.madeWithPrefix}</span>
-          <Heart className="h-4 w-4 fill-rose-500 text-rose-500" aria-label="love" />
+          <Heart
+            className="h-4 w-4 fill-rose-500 text-rose-500"
+            aria-label="love"
+          />
           <span>{t.app.madeWithBy}</span>
           <a
             href="https://code-mobi.com"
@@ -19,7 +22,10 @@ export function Footer() {
             className="inline-flex items-center gap-1 font-bold text-amber-300 transition hover:text-amber-200 hover:underline underline-offset-4"
           >
             code-mobi.com
-            <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+            <ExternalLink
+              className="h-3.5 w-3.5 opacity-80"
+              aria-hidden="true"
+            />
           </a>
         </p>
 

@@ -47,13 +47,13 @@ A fast, offline-first, **host-only** web application for running a **White Eleph
 
 ## Available Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite development server with HMR |
-| `npm test` | Run Vitest unit tests once |
-| `npm run test:watch` | Run Vitest in watch mode |
-| `npm run build` | Type-check (`tsc -b`) and build for production into `dist/` |
-| `npm run preview` | Preview the production build locally |
+| Command              | Description                                                 |
+| -------------------- | ----------------------------------------------------------- |
+| `npm run dev`        | Start the Vite development server with HMR                  |
+| `npm test`           | Run Vitest unit tests once                                  |
+| `npm run test:watch` | Run Vitest in watch mode                                    |
+| `npm run build`      | Type-check (`tsc -b`) and build for production into `dist/` |
+| `npm run preview`    | Preview the production build locally                        |
 
 ## Project Structure
 
@@ -79,4 +79,3 @@ src/
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
-

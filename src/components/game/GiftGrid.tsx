@@ -24,8 +24,12 @@ export function GiftGrid({ onStealGift, onFinalSwapGift }: GiftGridProps) {
         <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-400/15 text-amber-300">
           <GiftIcon className="h-8 w-8" />
         </div>
-        <h2 className="mt-4 text-2xl font-extrabold text-white">{t.game.emptyGiftsTitle}</h2>
-        <p className="mt-2 max-w-md text-base text-slate-400">{t.game.emptyGiftsDesc}</p>
+        <h2 className="mt-4 text-2xl font-extrabold text-white">
+          {t.game.emptyGiftsTitle}
+        </h2>
+        <p className="mt-2 max-w-md text-base text-slate-400">
+          {t.game.emptyGiftsDesc}
+        </p>
       </div>
     );
   }

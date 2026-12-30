@@ -151,77 +151,80 @@ export default function App() {
           <RulesPage onBack={() => setShowRules(false)} />
         ) : (
           <>
-        {phase === 'SETUP' && (
-          <div className="mx-auto max-w-6xl space-y-6">
-            <div className="text-center">
-              <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-                {t.setup.heading}
-              </h1>
-              <p className="mx-auto mt-2.5 max-w-2xl text-base text-slate-300 sm:text-lg">
-                {t.setup.subheading}
-              </p>
-            </div>
+            {phase === 'SETUP' && (
+              <div className="mx-auto max-w-6xl space-y-6">
+                <div className="text-center">
+                  <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+                    {t.setup.heading}
+                  </h1>
+                  <p className="mx-auto mt-2.5 max-w-2xl text-base text-slate-300 sm:text-lg">
+                    {t.setup.subheading}
+                  </p>
+                </div>
 
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <PlayerInput />
-              </div>
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                  <div className="lg:col-span-7">
+                    <PlayerInput />
+                  </div>
 
-              <div className="flex flex-col gap-6 lg:col-span-5">
-                <RuleConfig />
+                  <div className="flex flex-col gap-6 lg:col-span-5">
+                    <RuleConfig />
 
-                <div className="rounded-3xl border border-amber-400/30 bg-gradient-to-br from-amber-500/15 to-rose-500/15 p-6 shadow-2xl">
-                  <button
-                    type="button"
-                    onClick={handleStartGame}
-                    className="flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-500 px-6 py-4 text-xl font-extrabold text-slate-950 shadow-xl shadow-amber-500/25 transition hover:scale-[1.01] hover:brightness-110 active:scale-[0.99] cursor-pointer"
-                  >
-                    <Play className="h-6 w-6 fill-slate-950" />
-                    {t.setup.startGameBtn}
-                  </button>
+                    <div className="rounded-3xl border border-amber-400/30 bg-gradient-to-br from-amber-500/15 to-rose-500/15 p-6 shadow-2xl">
+                      <button
+                        type="button"
+                        onClick={handleStartGame}
+                        className="flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-500 px-6 py-4 text-xl font-extrabold text-slate-950 shadow-xl shadow-amber-500/25 transition hover:scale-[1.01] hover:brightness-110 active:scale-[0.99] cursor-pointer"
+                      >
+                        <Play className="h-6 w-6 fill-slate-950" />
+                        {t.setup.startGameBtn}
+                      </button>
 
-                  {setupError && (
-                    <p className="mt-3 text-center text-sm font-bold text-rose-300" role="alert">
-                      {t.setup.minPlayersError}
-                    </p>
-                  )}
+                      {setupError && (
+                        <p
+                          className="mt-3 text-center text-sm font-bold text-rose-300"
+                          role="alert"
+                        >
+                          {t.setup.minPlayersError}
+                        </p>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
-        )}
+            )}
 
-        {(phase === 'PLAYING' || phase === 'FINAL_TURN') && (
-          <div className="space-y-6">
-            <TurnBanner
-              onOpenNewGift={() => setIsActionModalOpen(true)}
-              onKeepGift={() => keepCurrentGift()}
-            />
+            {(phase === 'PLAYING' || phase === 'FINAL_TURN') && (
+              <div className="space-y-6">
+                <TurnBanner
+                  onOpenNewGift={() => setIsActionModalOpen(true)}
+                  onKeepGift={() => keepCurrentGift()}
+                />
 
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-9">
-                <GiftGrid
-                  onStealGift={handleStealGift}
-                  onFinalSwapGift={handleFinalSwapGift}
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                  <div className="lg:col-span-9">
+                    <GiftGrid
+                      onStealGift={handleStealGift}
+                      onFinalSwapGift={handleFinalSwapGift}
+                    />
+                  </div>
+                  <div className="lg:col-span-3">
+                    <QueueSidebar />
+                  </div>
+                </div>
+
+                <ActionModal
+                  open={isActionModalOpen}
+                  playerName={activePlayer?.name ?? ''}
+                  onClose={() => setIsActionModalOpen(false)}
+                  onSubmit={handleOpenNewGift}
                 />
               </div>
-              <div className="lg:col-span-3">
-                <QueueSidebar />
-              </div>
-            </div>
+            )}
 
-            <ActionModal
-              open={isActionModalOpen}
-              playerName={activePlayer?.name ?? ''}
-              onClose={() => setIsActionModalOpen(false)}
-              onSubmit={handleOpenNewGift}
-            />
-          </div>
-        )}
-
-        {phase === 'FINISHED' && (
-          <GameSummary onPlayAgain={() => setIsResetModalOpen(true)} />
-        )}
+            {phase === 'FINISHED' && (
+              <GameSummary onPlayAgain={() => setIsResetModalOpen(true)} />
+            )}
           </>
         )}
       </main>
@@ -242,7 +245,10 @@ export default function App() {
               <AlertTriangle className="h-6 w-6" />
             </div>
             <div>
-              <h1 id={resetTitleId} className="text-xl font-extrabold text-white">
+              <h1
+                id={resetTitleId}
+                className="text-xl font-extrabold text-white"
+              >
                 {t.app.resetConfirmTitle}
               </h1>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">

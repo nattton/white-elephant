@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { Check, Copy, Flame, Lock, PartyPopper, RotateCcw, Trophy, Users } from 'lucide-react';
+import {
+  Check,
+  Copy,
+  Flame,
+  Lock,
+  PartyPopper,
+  RotateCcw,
+  Trophy,
+  Users,
+} from 'lucide-react';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useGameStore } from '../../store/useGameStore';
 
@@ -20,11 +29,14 @@ export function GameSummary({ onPlayAgain }: GameSummaryProps) {
   const totalSteals = gifts.reduce((sum, g) => sum + g.stealCount, 0);
   const lockedCount = gifts.filter((g) => g.isLocked).length;
 
-  const mostStolenGift = gifts.reduce<(typeof gifts)[number] | null>((best, g) => {
-    if (g.stealCount === 0) return best;
-    if (!best || g.stealCount > best.stealCount) return g;
-    return best;
-  }, null);
+  const mostStolenGift = gifts.reduce<(typeof gifts)[number] | null>(
+    (best, g) => {
+      if (g.stealCount === 0) return best;
+      if (!best || g.stealCount > best.stealCount) return g;
+      return best;
+    },
+    null,
+  );
 
   const handleCopySummary = async () => {
     const lines: string[] = [
@@ -34,14 +46,25 @@ export function GameSummary({ onPlayAgain }: GameSummaryProps) {
 
     if (mostStolenGift) {
       lines.push(
-        t.summary.clipboardMostStolenLine(mostStolenGift.name, mostStolenGift.stealCount),
+        t.summary.clipboardMostStolenLine(
+          mostStolenGift.name,
+          mostStolenGift.stealCount,
+        ),
       );
     }
 
     lines.push('');
     players.forEach((player) => {
-      const gift = player.currentGiftId ? giftMap.get(player.currentGiftId) : undefined;
-      lines.push(t.summary.clipboardRow(player.turnOrder, player.name, gift?.name ?? '—'));
+      const gift = player.currentGiftId
+        ? giftMap.get(player.currentGiftId)
+        : undefined;
+      lines.push(
+        t.summary.clipboardRow(
+          player.turnOrder,
+          player.name,
+          gift?.name ?? '—',
+        ),
+      );
     });
 
     try {
@@ -74,7 +97,9 @@ export function GameSummary({ onPlayAgain }: GameSummaryProps) {
             <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
               {t.summary.heading}
             </h1>
-            <p className="text-base text-slate-300 sm:text-lg">{t.summary.subheading}</p>
+            <p className="text-base text-slate-300 sm:text-lg">
+              {t.summary.subheading}
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -115,7 +140,9 @@ export function GameSummary({ onPlayAgain }: GameSummaryProps) {
             <Users className="h-4 w-4 text-sky-400" />
             {t.summary.statTotalPlayers}
           </div>
-          <div className="mt-2 text-3xl font-extrabold text-white">{players.length}</div>
+          <div className="mt-2 text-3xl font-extrabold text-white">
+            {players.length}
+          </div>
         </div>
 
         <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-5">
@@ -123,7 +150,9 @@ export function GameSummary({ onPlayAgain }: GameSummaryProps) {
             <Flame className="h-4 w-4 text-rose-400" />
             {t.summary.statTotalSteals}
           </div>
-          <div className="mt-2 text-3xl font-extrabold text-white">{totalSteals}</div>
+          <div className="mt-2 text-3xl font-extrabold text-white">
+            {totalSteals}
+          </div>
         </div>
 
         <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-5">
@@ -146,7 +175,9 @@ export function GameSummary({ onPlayAgain }: GameSummaryProps) {
             <Lock className="h-4 w-4 text-emerald-400" />
             {t.summary.statLockedGifts}
           </div>
-          <div className="mt-2 text-3xl font-extrabold text-white">{lockedCount}</div>
+          <div className="mt-2 text-3xl font-extrabold text-white">
+            {lockedCount}
+          </div>
         </div>
       </section>
 
@@ -165,13 +196,20 @@ export function GameSummary({ onPlayAgain }: GameSummaryProps) {
             </thead>
             <tbody className="divide-y divide-white/10 text-base">
               {players.map((player) => {
-                const gift = player.currentGiftId ? giftMap.get(player.currentGiftId) : undefined;
+                const gift = player.currentGiftId
+                  ? giftMap.get(player.currentGiftId)
+                  : undefined;
                 return (
-                  <tr key={player.id} className="transition hover:bg-white/[0.03]">
+                  <tr
+                    key={player.id}
+                    className="transition hover:bg-white/[0.03]"
+                  >
                     <td className="px-6 py-4 font-extrabold text-amber-300">
                       #{player.turnOrder}
                     </td>
-                    <td className="px-6 py-4 font-bold text-white">{player.name}</td>
+                    <td className="px-6 py-4 font-bold text-white">
+                      {player.name}
+                    </td>
                     <td className="px-6 py-4 font-extrabold text-emerald-200">
                       {gift?.name ?? '—'}
                     </td>

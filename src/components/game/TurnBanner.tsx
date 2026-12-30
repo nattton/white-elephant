@@ -19,7 +19,9 @@ export function TurnBanner({ onOpenNewGift, onKeepGift }: TurnBannerProps) {
   const activePlayer = players.find((p) => p.id === activePlayerId);
   const isFinalTurn = phase === 'FINAL_TURN';
   const isJustStolen =
-    !isFinalTurn && activePlayer != null && activePlayer.turnOrder !== currentTurnOrder;
+    !isFinalTurn &&
+    activePlayer != null &&
+    activePlayer.turnOrder !== currentTurnOrder;
 
   const actionText = t.actionLog(lastAction);
 

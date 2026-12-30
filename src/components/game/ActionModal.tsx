@@ -9,7 +9,12 @@ interface ActionModalProps {
   onSubmit: (giftName: string) => void;
 }
 
-export function ActionModal({ open, playerName, onClose, onSubmit }: ActionModalProps) {
+export function ActionModal({
+  open,
+  playerName,
+  onClose,
+  onSubmit,
+}: ActionModalProps) {
   const { t } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
