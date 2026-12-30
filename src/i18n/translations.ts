@@ -4,6 +4,8 @@ export interface TranslationDictionary {
   app: {
     title: string;
     subtitle: string;
+    rulesBtn: string;
+    backToGameBtn: string;
     undo: string;
     reset: string;
     resetConfirmTitle: string;
@@ -99,6 +101,51 @@ export interface TranslationDictionary {
     clipboardMostStolenLine: (giftName: string, count: number) => string;
     clipboardRow: (order: number, playerName: string, giftName: string) => string;
   };
+  rules: {
+    heading: string;
+    subheading: string;
+    backBtn: string;
+    houseRulesBadge: string;
+    maxStealsPill: (max: number) => string;
+    finalTurnOnPill: string;
+    finalTurnOffPill: string;
+    stepsTitle: string;
+    walkthroughTitle: string;
+    walkthroughSubtitle: string;
+    walkthrough: {
+      stepLabel: (num: number) => string;
+      s1Title: string;
+      s1Desc: string;
+      s2Title: string;
+      s2Desc: string;
+      s3Title: string;
+      s3Desc: string;
+      s4Title: string;
+      s4Desc: string;
+      s5Title: string;
+      s5DescFinalOn: string;
+      s5DescFinalOff: string;
+    };
+    steps: {
+      openOrStealTitle: string;
+      openOrStealDesc: string;
+      stealChainTitle: string;
+      stealChainDesc: string;
+      noStealBackTitle: string;
+      noStealBackDesc: string;
+      lockRuleTitle: (max: number) => string;
+      lockRuleDesc: (max: number) => string;
+    };
+    finalTurnTitle: string;
+    finalTurnEnabledDesc: string;
+    finalTurnDisabledDesc: string;
+    statusEnabled: string;
+    statusDisabled: string;
+    quickTipsTitle: string;
+    tip1: string;
+    tip2: string;
+    tip3: string;
+  };
   actionLog: (event: ActionLogEvent | null) => string;
 }
 
@@ -107,6 +154,8 @@ export const translations: Record<Locale, TranslationDictionary> = {
     app: {
       title: 'White Elephant',
       subtitle: 'จับฉลากขโมยของขวัญ',
+      rulesBtn: 'กติกา',
+      backToGameBtn: 'กลับไปหน้าเกม',
       undo: 'ย้อนกลับ',
       reset: 'เริ่มใหม่',
       resetConfirmTitle: 'ยืนยันการเริ่มเกมใหม่?',
@@ -202,6 +251,57 @@ export const translations: Record<Locale, TranslationDictionary> = {
       clipboardMostStolenLine: (giftName, count) => `🏆 ของขวัญสุดฮอต: ${giftName} (ถูกขโมย ${count} ครั้ง)`,
       clipboardRow: (order, playerName, giftName) => `${order}. ${playerName} ➔ ${giftName}`,
     },
+    rules: {
+      heading: 'กติกาการเล่น White Elephant',
+      subheading: 'อธิบายสั้นๆ เข้าใจง่าย พร้อมขึ้นจอให้ทุกคนดูก่อนเริ่มจับฉลาก!',
+      backBtn: 'กลับไปหน้าเกม',
+      houseRulesBadge: 'กติกาของรอบนี้',
+      maxStealsPill: (max) => `🔒 ล็อกเมื่อถูกขโมยครบ ${max} ครั้ง`,
+      finalTurnOnPill: '👑 รอบสุดท้ายคิวที่ 1: เปิดใช้งาน',
+      finalTurnOffPill: '👑 รอบสุดท้ายคิวที่ 1: ปิดใช้งาน',
+      stepsTitle: '4 กฎเหล็กที่ต้องรู้',
+      walkthroughTitle: 'วิธีเล่นแบบทีละขั้นตอน (Step by Step)',
+      walkthroughSubtitle: 'ลำดับการเล่นตั้งแต่ต้นจนจบเกม เข้าใจได้ใน 1 นาที',
+      walkthrough: {
+        stepLabel: (num) => `ขั้นที่ ${num}`,
+        s1Title: 'สุ่มลำดับคิวผู้เล่น (#1 ถึง #N)',
+        s1Desc: 'ทุกคนจะได้หมายเลขคิวของตัวเอง จากนั้นวางของขวัญที่ห่อแล้วทั้งหมดไว้ตรงกลาง',
+        s2Title: 'ผู้เล่นคิวที่ 1 เปิดของขวัญชิ้นแรก',
+        s2Desc: 'คิวที่ 1 เลือกหยิบของขวัญ 1 กล่อง แกะให้ทุกคนเห็นชัดๆ แล้วถือไว้ก่อน',
+        s3Title: 'คิวถัดไปเลือก: เปิดกล่องใหม่ หรือ ขโมย!',
+        s3Desc: 'ตั้งแต่คิวที่ 2 เป็นต้นไป เลือกได้ว่าจะหยิบกล่องใหม่มาแกะ หรือจะ "ขโมย" ของที่แกะแล้วจากคนก่อนหน้า',
+        s4Title: 'ถ้าโดนขโมย ให้เลือกใหม่ทันที',
+        s4Desc: 'คนที่โดนขโมยจะเลือกเปิดกล่องใหม่หรือไปขโมยของคนอื่นต่อทันที (ห้ามขโมยชิ้นเดิมคืน) เมื่อมีคนเปิดกล่องใหม่ คิวจึงจะเลื่อนไปหมายเลขถัดไป',
+        s5Title: 'เปิดครบทุกกล่อง & จบเกม!',
+        s5DescFinalOn: 'เมื่อแกะกล่องสุดท้ายแล้ว คิวที่ 1 จะได้สิทธิ์รอบสุดท้าย เลือกเก็บของเดิมหรือสลับกับของที่ยังไม่ล็อก 1 ครั้ง แล้วจบเกมทันที!',
+        s5DescFinalOff: 'เมื่อแกะของขวัญกล่องสุดท้ายครบทุกคน เกมจะจบลงทันที ทุกคนรับของขวัญที่ถืออยู่กลับบ้านได้เลย!',
+      },
+      steps: {
+        openOrStealTitle: '1. เปิดกล่องใหม่ หรือ ขโมยของคนอื่น',
+        openOrStealDesc:
+          'เมื่อถึงคิวของคุณ สามารถเลือกเปิดของขวัญกล่องใหม่จากกองกลาง หรือเลือก "ขโมย" ของขวัญที่เปิดแล้วจากผู้เล่นคนอื่นได้ 1 ชิ้น',
+        stealChainTitle: '2. โดนขโมย = เลือกใหม่ทันที',
+        stealChainDesc:
+          'หากของขวัญของคุณถูกขโมย คุณจะได้สิทธิ์เลือกใหม่ทันที (จะไปเปิดกล่องใหม่ หรือจะไปขโมยของคนอื่นต่อก็ได้!) ลำดับคิวหลักจะยังไม่ขยับจนกว่าจะมีคนเปิดกล่องใหม่',
+        noStealBackTitle: '3. ห้ามขโมยคืนทันที (No Steal-Back)',
+        noStealBackDesc:
+          'ผู้ที่เพิ่งโดนขโมย ห้ามขโมยของขวัญชิ้นเดิมกลับคืนทันทีในจังหวะนั้น ต้องไปเลือกชิ้นอื่นหรือเปิดกล่องใหม่แทน',
+        lockRuleTitle: (max) => `4. ขโมยครบ ${max} ครั้ง = ล็อกถาวร!`,
+        lockRuleDesc: (max) =>
+          `ของขวัญแต่ละชิ้นถูกขโมยได้สูงสุด ${max} ครั้ง เมื่อครบแล้วจะขึ้นสถานะ "ล็อกแล้ว" และตกเป็นของเจ้าของคนล่าสุดทันที ห้ามใครขโมยอีก`,
+      },
+      finalTurnTitle: 'สิทธิ์พิเศษ: รอบสุดท้ายของผู้เล่นคิวที่ 1',
+      finalTurnEnabledDesc:
+        'เมื่อทุกคนเปิดของขวัญครบหมดแล้ว ผู้เล่นคิวที่ 1 (ซึ่งตอนแรกไม่มีสิทธิ์ขโมยใคร) จะได้สิทธิ์เลือกว่าจะ "เก็บของขวัญเดิมไว้" หรือ "สลับกับของขวัญชิ้นไหนก็ได้ที่ยังไม่ถูกล็อก" 1 ครั้ง แล้วจบเกมทันที!',
+      finalTurnDisabledDesc:
+        'รอบนี้ปิดใช้งานกฎรอบสุดท้าย เกมจะจบลงทันทีหลังจากเปิดของขวัญกล่องสุดท้ายเรียบร้อยแล้ว',
+      statusEnabled: 'เปิดใช้งาน',
+      statusDisabled: 'ปิดใช้งาน',
+      quickTipsTitle: 'ทิปส์ความสนุกสำหรับปาร์ตี้',
+      tip1: 'เปิดของขวัญแล้วชูให้ทุกคนในห้องเห็นชัดๆ จะได้เรียกเสียงฮา (และล่อเป้าให้โดนขโมย!)',
+      tip2: 'ของขวัญชิ้นไหนใกล้ครบโควต้าขโมย รีบตัดสินใจก่อนจะถูกล็อกถาวร',
+      tip3: 'หาก MC กดผิดพลาด สามารถกดปุ่ม "ย้อนกลับ (Undo)" ด้านบนได้ทุกเมื่อ',
+    },
     actionLog: (event) => {
       if (!event) return '';
       switch (event.type) {
@@ -222,6 +322,8 @@ export const translations: Record<Locale, TranslationDictionary> = {
     app: {
       title: 'White Elephant',
       subtitle: 'Gift Exchange Host',
+      rulesBtn: 'Rules',
+      backToGameBtn: 'Back to Game',
       undo: 'Undo',
       reset: 'Reset',
       resetConfirmTitle: 'Reset the game?',
@@ -316,6 +418,57 @@ export const translations: Record<Locale, TranslationDictionary> = {
       clipboardStatsLine: (players, steals) => `👥 Players: ${players} | 🔥 Total Steals: ${steals}`,
       clipboardMostStolenLine: (giftName, count) => `🏆 Most Stolen: ${giftName} (${count} ${count === 1 ? 'steal' : 'steals'})`,
       clipboardRow: (order, playerName, giftName) => `${order}. ${playerName} ➔ ${giftName}`,
+    },
+    rules: {
+      heading: 'How to Play White Elephant',
+      subheading: 'Quick, projector-friendly rules so everyone knows how the gift exchange works!',
+      backBtn: 'Back to Game',
+      houseRulesBadge: 'Active House Rules',
+      maxStealsPill: (max) => `🔒 Locks after ${max} ${max === 1 ? 'steal' : 'steals'}`,
+      finalTurnOnPill: '👑 Player #1 Final Turn: ON',
+      finalTurnOffPill: '👑 Player #1 Final Turn: OFF',
+      stepsTitle: '4 Core Rules',
+      walkthroughTitle: 'How to Play: Step by Step',
+      walkthroughSubtitle: 'Follow the turn-by-turn flow from the first unwrap to the final swap.',
+      walkthrough: {
+        stepLabel: (num) => `Step ${num}`,
+        s1Title: 'Draw Turn Order (#1 to #N)',
+        s1Desc: 'Every player receives a turn number, and all wrapped gifts are placed together in the center.',
+        s2Title: 'Player #1 Opens the First Gift',
+        s2Desc: 'Player #1 picks any wrapped gift, unwraps it for everyone to see, and holds onto it.',
+        s3Title: 'Next Players: Open New or Steal!',
+        s3Desc: 'Starting with Player #2, each player either unwraps a new gift from the pile or steals an opened gift from another player.',
+        s4Title: 'Stolen From? Go Right Away',
+        s4Desc: 'Whoever loses their gift immediately opens a new one or steals a different unlocked gift (no immediate steal-backs). Once a new gift is opened, play moves to the next turn number.',
+        s5Title: 'All Gifts Opened & Finale!',
+        s5DescFinalOn: 'After the last gift is unwrapped, Player #1 gets the Final Turn to keep their gift or swap with any unlocked gift once—then the game ends!',
+        s5DescFinalOff: 'Once the final gift is unwrapped, the game ends immediately and everyone keeps the gift they are holding!',
+      },
+      steps: {
+        openOrStealTitle: '1. Open a New Gift or Steal',
+        openOrStealDesc:
+          'On your turn, either unwrap a brand-new gift from the pile OR steal an already-opened gift from another player.',
+        stealChainTitle: '2. Stolen From? Pick Immediately',
+        stealChainDesc:
+          'If someone steals your gift, you go right away—open a new gift or steal a different one! The main turn order pauses until someone opens a new gift.',
+        noStealBackTitle: '3. No Immediate Steal-Backs',
+        noStealBackDesc:
+          'You cannot immediately steal back the exact gift that was just taken from you. Pick another gift or unwrap a new one.',
+        lockRuleTitle: (max) => `4. Locked After ${max} ${max === 1 ? 'Steal' : 'Steals'}`,
+        lockRuleDesc: (max) =>
+          `Each gift can be stolen up to ${max} ${max === 1 ? 'time' : 'times'}. Once it hits the limit, it is permanently locked and safe with its current owner!`,
+      },
+      finalTurnTitle: 'Bonus Rule: Player #1 Final Turn',
+      finalTurnEnabledDesc:
+        'After every gift has been opened, Player #1 (who had nobody to steal from at the start) gets one final choice: keep their current gift or swap with any unlocked gift to end the game!',
+      finalTurnDisabledDesc:
+        'The Final Turn rule is currently turned off. The game ends immediately once the last gift is opened.',
+      statusEnabled: 'Enabled',
+      statusDisabled: 'Disabled',
+      quickTipsTitle: 'Party Tips',
+      tip1: 'Hold up your unwrapped gift so the whole room can see it (and plot their next steal!).',
+      tip2: 'Watch the steal counter—grab your favorite gift before it gets permanently locked.',
+      tip3: 'Made a misclick? The host can hit Undo in the top bar at any time.',
     },
     actionLog: (event) => {
       if (!event) return '';

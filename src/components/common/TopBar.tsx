@@ -1,12 +1,14 @@
-import { Gift, RotateCcw, Undo2 } from 'lucide-react';
+import { ArrowLeft, BookOpen, Gift, RotateCcw, Undo2 } from 'lucide-react';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useGameStore } from '../../store/useGameStore';
 
 interface TopBarProps {
+  showRules: boolean;
+  onToggleRules: () => void;
   onRequestReset: () => void;
 }
 
-export function TopBar({ onRequestReset }: TopBarProps) {
+export function TopBar({ showRules, onToggleRules, onRequestReset }: TopBarProps) {
   const { t, locale, setLocale } = useTranslation();
   const phase = useGameStore((s) => s.phase);
   const playersCount = useGameStore((s) => s.players.length);
@@ -69,6 +71,30 @@ export function TopBar({ onRequestReset }: TopBarProps) {
               🇬🇧 EN
             </button>
           </div>
+
+          {/* Rules Page Toggle */}
+          <button
+            type="button"
+            onClick={onToggleRules}
+            aria-pressed={showRules}
+            className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-bold transition cursor-pointer ${
+              showRules
+                ? 'border-amber-400/60 bg-amber-400 text-slate-950 shadow-sm'
+                : 'border-white/15 bg-slate-800/90 text-slate-100 hover:bg-slate-700'
+            }`}
+          >
+            {showRules ? (
+              <>
+                <ArrowLeft className="h-4 w-4" />
+                <span className="hidden sm:inline">{t.app.backToGameBtn}</span>
+              </>
+            ) : (
+              <>
+                <BookOpen className="h-4 w-4" />
+                <span className="hidden sm:inline">{t.app.rulesBtn}</span>
+              </>
+            )}
+          </button>
 
           {/* Undo Button */}
           {phase !== 'SETUP' && (

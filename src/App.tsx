@@ -11,6 +11,7 @@ import { GiftGrid } from './components/game/GiftGrid';
 import { QueueSidebar } from './components/game/QueueSidebar';
 import { ActionModal } from './components/game/ActionModal';
 import { GameSummary } from './components/summary/GameSummary';
+import { RulesPage } from './components/rules/RulesPage';
 
 function fireLockConfetti() {
   confetti({
@@ -59,6 +60,7 @@ export default function App() {
 
   const [isActionModalOpen, setIsActionModalOpen] = useState(false);
   const [isResetModalOpen, setIsResetModalOpen] = useState(false);
+  const [showRules, setShowRules] = useState(false);
   const [setupError, setSetupError] = useState(false);
 
   const resetDialogRef = useRef<HTMLDialogElement>(null);
@@ -132,13 +134,22 @@ export default function App() {
     resetGame();
     setIsResetModalOpen(false);
     setIsActionModalOpen(false);
+    setShowRules(false);
   };
 
   return (
     <div className="min-h-screen text-slate-100">
-      <TopBar onRequestReset={() => setIsResetModalOpen(true)} />
+      <TopBar
+        showRules={showRules}
+        onToggleRules={() => setShowRules((v) => !v)}
+        onRequestReset={() => setIsResetModalOpen(true)}
+      />
 
       <main className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        {showRules ? (
+          <RulesPage onBack={() => setShowRules(false)} />
+        ) : (
+          <>
         {phase === 'SETUP' && (
           <div className="mx-auto max-w-6xl space-y-6">
             <div className="text-center">
@@ -209,6 +220,8 @@ export default function App() {
 
         {phase === 'FINISHED' && (
           <GameSummary onPlayAgain={() => setIsResetModalOpen(true)} />
+        )}
+          </>
         )}
       </main>
 

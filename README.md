@@ -14,6 +14,7 @@ A fast, offline-first, **host-only** web application for running a **White Eleph
   - **Player #1 Final Turn:** Optionally lets Player #1 keep their gift or swap with any unlocked gift once all gifts are opened.
 - **50-Step Undo & Reset:** Safely undo mistakes or reset the game with confirmation while preserving the selected language.
 - **Game Summary & Clipboard Export:** Displays final results, fun stats (e.g., Most Stolen Gift, Total Steals, Locked Gifts), confetti finale, and one-click copy to clipboard in the active language.
+- **Projector-Ready Rules Page:** Accessible anytime from the top bar without losing game progress, featuring a 5-step **How to Play: Step by Step** walkthrough, core rules, and party tips that dynamically reflect the active `Max Steals` and `Player #1 Final Turn` house rules in both Thai and English.
 
 ## Tech Stack
 
@@ -70,6 +71,7 @@ src/
 │   ├── common/              # TopBar (language toggle, undo, reset)
 │   ├── setup/               # PlayerInput (drag-to-reorder), ShuffleRevealModal, RuleConfig
 │   ├── game/                # TurnBanner, GiftGrid, GiftCard, ActionModal, QueueSidebar
+│   ├── rules/               # RulesPage (step-by-step guide & dynamic bilingual house rules)
 │   └── summary/             # GameSummary (results table, stats, copy summary)
 └── App.tsx                  # Phase router, confetti triggers, reset confirmation dialog
 ```
