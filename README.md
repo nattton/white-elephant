@@ -23,6 +23,8 @@ A fast, offline-first, **host-only** web application for running a **White Eleph
 - **State Management:** Zustand (`persist` middleware)
 - **Validation:** Zod
 - **Testing:** Vitest
+- **Formatting:** Prettier + EditorConfig
+- **Deployment:** Cloudflare Workers Static Assets (Wrangler)
 
 ## Prerequisites
 
@@ -47,13 +49,25 @@ A fast, offline-first, **host-only** web application for running a **White Eleph
 
 ## Available Scripts
 
-| Command              | Description                                                 |
-| -------------------- | ----------------------------------------------------------- |
-| `npm run dev`        | Start the Vite development server with HMR                  |
-| `npm test`           | Run Vitest unit tests once                                  |
-| `npm run test:watch` | Run Vitest in watch mode                                    |
-| `npm run build`      | Type-check (`tsc -b`) and build for production into `dist/` |
-| `npm run preview`    | Preview the production build locally                        |
+| Command                | Description                                                 |
+| ---------------------- | ----------------------------------------------------------- |
+| `npm run dev`          | Start the Vite development server with HMR                  |
+| `npm test`             | Run Vitest unit tests once                                  |
+| `npm run test:watch`   | Run Vitest in watch mode                                    |
+| `npm run build`        | Type-check (`tsc -b`) and build for production into `dist/` |
+| `npm run preview`      | Preview the production build locally                        |
+| `npm run format`       | Format all files with Prettier                              |
+| `npm run format:check` | Check formatting with Prettier                              |
+| `npm run deploy`       | Build and deploy to Cloudflare Workers (`wrangler.jsonc`)   |
+
+## Deploying to Cloudflare Workers
+
+This project is pre-configured for **Cloudflare Workers Static Assets** in `wrangler.jsonc`:
+
+```bash
+npx wrangler login
+npm run deploy
+```
 
 ## Project Structure
 
@@ -68,7 +82,7 @@ src/
 │   ├── useGameStore.ts      # Zustand store, game rules, undo stack, persistence
 │   └── useGameStore.test.ts # Vitest unit tests for core game rules
 ├── components/
-│   ├── common/              # TopBar (language toggle, undo, reset)
+│   ├── common/              # TopBar (language toggle, rules, undo, reset) & Footer
 │   ├── setup/               # PlayerInput (drag-to-reorder), ShuffleRevealModal, RuleConfig
 │   ├── game/                # TurnBanner, GiftGrid, GiftCard, ActionModal, QueueSidebar
 │   ├── rules/               # RulesPage (step-by-step guide & dynamic bilingual house rules)
