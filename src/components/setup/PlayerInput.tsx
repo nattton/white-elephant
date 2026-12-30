@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, Shuffle, Trash2, UserPlus, Users, X } from 'lucide-react';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useGameStore } from '../../store/useGameStore';
+import { ShuffleRevealModal } from './ShuffleRevealModal';
 
 export function PlayerInput() {
   const { t } = useTranslation();
@@ -13,6 +14,8 @@ export function PlayerInput() {
 
   const [rawInput, setRawInput] = useState('');
   const [shuffledNotice, setShuffledNotice] = useState(false);
+  const [isShuffleModalOpen, setIsShuffleModalOpen] = useState(false);
+  const [shuffleRound, setShuffleRound] = useState(0);
 
   const handleAdd = () => {
     const added = addPlayersBulk(rawInput);
@@ -24,6 +27,12 @@ export function PlayerInput() {
   const handleShuffle = () => {
     if (players.length < 2) return;
     shufflePlayers();
+    setShuffleRound((r) => r + 1);
+    setIsShuffleModalOpen(true);
+  };
+
+  const handleCloseShuffleModal = () => {
+    setIsShuffleModalOpen(false);
     setShuffledNotice(true);
     window.setTimeout(() => setShuffledNotice(false), 1800);
   };
@@ -141,6 +150,14 @@ export function PlayerInput() {
           ))}
         </ul>
       )}
+
+      <ShuffleRevealModal
+        open={isShuffleModalOpen}
+        players={players}
+        shuffleRound={shuffleRound}
+        onShuffleAgain={handleShuffle}
+        onClose={handleCloseShuffleModal}
+      />
     </section>
   );
 }

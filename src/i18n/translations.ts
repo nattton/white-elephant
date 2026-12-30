@@ -21,6 +21,14 @@ export interface TranslationDictionary {
     addPlayersBtn: string;
     shuffleBtn: string;
     shuffledFeedback: string;
+    shuffleModalTitle: string;
+    shuffleRolling: string;
+    shuffleNextSpotlight: (order: number) => string;
+    shuffleCompleteTitle: string;
+    shuffleSkipBtn: string;
+    shuffleAgainBtn: string;
+    shuffleDoneBtn: string;
+    shuffleProgress: (revealed: number, total: number) => string;
     clearAllBtn: string;
     emptyPlayersHint: string;
     removePlayerAria: (name: string) => string;
@@ -113,6 +121,14 @@ export const translations: Record<Locale, TranslationDictionary> = {
       addPlayersBtn: 'เพิ่มรายชื่อ',
       shuffleBtn: 'สุ่มลำดับคิว',
       shuffledFeedback: 'สุ่มลำดับคิวเรียบร้อย!',
+      shuffleModalTitle: 'สุ่มลำดับคิวผู้เล่น!',
+      shuffleRolling: 'กำลังเขย่ากล่องสุ่ม...',
+      shuffleNextSpotlight: (order) => `คิวที่ #${order} ได้แก่...`,
+      shuffleCompleteTitle: 'สุ่มลำดับคิวครบทุกคนแล้ว!',
+      shuffleSkipBtn: 'เปิดทั้งหมดทันที',
+      shuffleAgainBtn: 'สุ่มอีกครั้ง',
+      shuffleDoneBtn: 'ใช้ลำดับนี้',
+      shuffleProgress: (revealed, total) => `เปิดเผยแล้ว ${revealed}/${total} คน`,
       clearAllBtn: 'ล้างรายชื่อทั้งหมด',
       emptyPlayersHint: 'ยังไม่มีรายชื่อผู้เล่น กรุณาเพิ่มอย่างน้อย 2 คนเพื่อเริ่มเกม',
       removePlayerAria: (name) => `ลบ ${name}`,
@@ -217,6 +233,14 @@ export const translations: Record<Locale, TranslationDictionary> = {
       addPlayersBtn: 'Add Players',
       shuffleBtn: 'Shuffle Order',
       shuffledFeedback: 'Turn order shuffled!',
+      shuffleModalTitle: 'Shuffling Turn Order!',
+      shuffleRolling: 'Shaking the hat...',
+      shuffleNextSpotlight: (order) => `Turn #${order} goes to...`,
+      shuffleCompleteTitle: 'All Turns Revealed!',
+      shuffleSkipBtn: 'Reveal All Now',
+      shuffleAgainBtn: 'Shuffle Again',
+      shuffleDoneBtn: 'Use This Order',
+      shuffleProgress: (revealed, total) => `Revealed ${revealed}/${total}`,
       clearAllBtn: 'Clear All',
       emptyPlayersHint: 'No players yet. Add at least 2 players to start the game.',
       removePlayerAria: (name) => `Remove ${name}`,
